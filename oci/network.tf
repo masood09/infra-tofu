@@ -112,6 +112,18 @@ resource "oci_core_security_list" "public_subnet_sl" {
     }
   }
 
+  # Tailnet relay (UDP)
+  ingress_security_rules {
+    stateless   = false
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    protocol    = "17" # UDP
+    udp_options {
+      min = 8932
+      max = 8932
+    }
+  }
+
   # LiveKit WebRTC media ports (UDP range)
   ingress_security_rules {
     stateless   = false
