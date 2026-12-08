@@ -71,3 +71,6 @@ kubeconfig
 kubeconfig.yaml
 talosconfig
 age-key.txt
+
+# Local agent harness configuration
+.pi/
